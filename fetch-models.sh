@@ -26,7 +26,7 @@ download() {
   rev="$(revision "$repo")"
   IFS=',' read -ra arr <<<"$files"
   for f in "${arr[@]}"; do
-    if grep -qs " $f\$" "$dir/MANIFEST.txt"; then
+    if [[ -f "$dir/$f" ]] && grep -qs " $f\$" "$dir/MANIFEST.txt"; then
       echo "skip  $repo/$f (already in MANIFEST.txt)"; continue
     fi
     echo "get   $repo/$f"
