@@ -6,4 +6,9 @@ unsloth/gpt-oss-20b-GGUF	gpt-oss-20b-Q4_K_M.gguf	16 GB GPU, Mac mini 24 GB	reaso
 #google/gemma-4-26B-A4B-it-qat-q4_0-gguf	gemma-4-26B_q4_0-it.gguf,gemma-4-26B-it-mmproj.gguf	Mac mini 24 GB, 16 GB GPU	documents, RAG, images, multilingual
 #unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF	Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf,mmproj-F16.gguf	Mac mini 24 GB	general all-rounder, images
 #unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF	Qwen3-Coder-30B-A3B-Instruct-Q3_K_M.gguf	16 GB GPU, Mac mini 24 GB	coding, agents
-#unsloth/Qwen3.8-27B-GGUF	Qwen3.8-27B-UD-Q4_K_M.gguf	24 GB GPU (tight on Mac mini)	coding, general
+#unsloth/Qwen3.8-27B-GGUF	Qwen3.8-27B-UD-Q4_K_M.gguf	24 GB GPU, Mac mini 24 GB (raise GPU limit to 20 GB)	coding, general
+#openbmb/MiniCPM5-15B-A2.5B-GGUF	MiniCPM5-15B-A2.5B-Q4_K_M.gguf	Mac mini 24 GB, 16 GB GPU	agents, tool calling
+#unsloth/gemma-4-26B-A4B-it-GGUF	gemma-4-26B-A4B-it-UD-Q3_K_M.gguf,mmproj-F16.gguf	Mac mini 24 GB, 16 GB GPU	general, images
+#unsloth/gemma-4-12b-it-GGUF	gemma-4-12b-it-Q4_K_M.gguf,mmproj-F16.gguf	Mac mini 24 GB, 16 GB GPU	general, images
+#ornith-ai/Ornith-1.5-9B-GGUF	Ornith-1.5-9B-Q4_K_M.gguf	Mac mini 24 GB, 16 GB GPU	coding
+#unsloth/Inkling-2-Mini-GGUF	Inkling-2-Mini-UD-Q4_K_M.gguf	24 GB GPU, Mac mini 24 GB (raise GPU limit to 20 GB)	general, images
