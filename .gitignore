@@ -1,0 +1,5 @@
+# Model weights are too large for GitHub (100 MB file limit); track notes and checksums only.
+*.gguf
+*.safetensors
+*.bin
+.cache/

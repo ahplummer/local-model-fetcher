@@ -1,0 +1,9 @@
+# repo	files (comma-separated)	fits	use
+# Lines starting with # are skipped. Uncomment a line to download it on the next run.
+Qwen/Qwen3-8B-GGUF	Qwen3-8B-Q4_K_M.gguf	CPU 8-16 GB RAM, any GPU	everyday chat
+Qwen/Qwen3-14B-GGUF	Qwen3-14B-Q4_K_M.gguf	Mac mini 24 GB, 16 GB GPU	stronger general use
+unsloth/gpt-oss-20b-GGUF	gpt-oss-20b-Q4_K_M.gguf	16 GB GPU, Mac mini 24 GB	reasoning
+#google/gemma-4-26B-A4B-it-qat-q4_0-gguf	gemma-4-26B_q4_0-it.gguf,gemma-4-26B-it-mmproj.gguf	Mac mini 24 GB, 16 GB GPU	documents, RAG, images, multilingual
+#unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF	Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf,mmproj-F16.gguf	Mac mini 24 GB	general all-rounder, images
+#unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF	Qwen3-Coder-30B-A3B-Instruct-Q3_K_M.gguf	16 GB GPU, Mac mini 24 GB	coding, agents
+#unsloth/Qwen3.8-27B-GGUF	Qwen3.8-27B-UD-Q4_K_M.gguf	24 GB GPU (tight on Mac mini)	coding, general
