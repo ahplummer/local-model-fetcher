@@ -20,16 +20,27 @@ revision() {  # current commit sha of the repo's main branch
     | python3 -I -c 'import sys,json; print(json.load(sys.stdin).get("sha",""))' 2>/dev/null || true
 }
 
+pinned() {  # revision recorded for a file in DOWNLOADS.tsv, if any
+  awk -F'\t' -v f="$2" '$3==f && $4!="unknown" {r=$4} END {print r}' "$1/DOWNLOADS.tsv" 2>/dev/null || true
+}
+
 download() {
-  local repo="$1" files="$2" dir="$ROOT/gguf/$1" rev f
+  local repo="$1" files="$2" dir="$ROOT/gguf/$1" latest="" rev f
   mkdir -p "$dir"
-  rev="$(revision "$repo")"
   IFS=',' read -ra arr <<<"$files"
   for f in "${arr[@]}"; do
     if [[ -f "$dir/$f" ]] && grep -qs " $f\$" "$dir/MANIFEST.txt"; then
       echo "skip  $repo/$f (already in MANIFEST.txt)"; continue
     fi
-    echo "get   $repo/$f"
+    rev="$(pinned "$dir" "$f")"
+    if [[ -n "$rev" ]]; then
+      echo "get   $repo/$f (pinned revision ${rev:0:10} from DOWNLOADS.tsv)"
+    else
+      [[ -n "$latest" ]] || latest="$(revision "$repo")"
+      rev="$latest"
+      echo "get   $repo/$f"
+      [[ -n "$rev" ]] || echo "warn  $repo: revision lookup failed; downloading unpinned, recorded as unknown" >&2
+    fi
     hf download "$repo" "$f" --local-dir "$dir" ${rev:+--revision "$rev"}
     ( cd "$dir" && sha256sum "$f" >>MANIFEST.txt )
     printf '%s\t%s\t%s\t%s\n' "$(date +%F)" "$repo" "$f" "${rev:-unknown}" >>"$dir/DOWNLOADS.tsv"
