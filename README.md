@@ -35,11 +35,13 @@ See [MODELS.md](MODELS.md).
 
 The repo tracks notes, checksums and the model list only. `.gitignore` excludes `*.gguf` and `.cache/`, because GitHub rejects files over 100 MB. To restore the weights on a new machine, clone the repo and run `./fetch-models.sh`, then check each folder with `sha256sum -c MANIFEST.txt`.
 
-## Machines
+## Sizing
 
-- Home server: about 863 GB free on the data volume (2 TB); about 16 GB RAM; no working NVIDIA driver, so storage and CPU only. Keep models in the home directory, not the small system partition.
-- Mac mini 24 GB: Qwen3.8 27B (~17.6 GB at Q4) is tight; prefer 14B-20B models.
-- Future NVIDIA build: VRAM decides. 16 GB runs up to 14B and gpt-oss-20b; 24 GB runs 27-32B.
+A model fits if its file size plus 1-3 GB for context fits in GPU memory.
+
+- NVIDIA: VRAM decides. 16 GB runs up to 14B models and gpt-oss-20b; 24 GB runs 27-32B at Q4.
+- Apple Silicon: by default the GPU can use about two thirds of RAM on machines with 36 GB or less (about 16 GB on a 24 GB Mac), and about three quarters above that. Raise it with `sudo sysctl iogpu.wired_limit_mb=<MB>`.
+- CPU only: system RAM decides, and speed drops sharply above about 8B.
 
 ## Copy to another machine
 
